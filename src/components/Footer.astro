@@ -1,0 +1,62 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="bg-[#0E2E1A] text-white/90 mt-24">
+  <div class="container-narrow py-16 grid gap-12 md:grid-cols-4">
+    <div class="md:col-span-2">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F39200] text-white font-bold text-xl">C</span>
+        <span class="font-display text-2xl text-white font-bold">La Casà Fruits</span>
+      </div>
+      <p class="text-white/70 max-w-md text-sm leading-relaxed">
+        Exportateur sénégalais de mangues Kent &amp; Keitt fraîches et séchées, cajou, gombo, bissap.
+        Filière certifiée GLOBALG.A.P, Fair For Life. Bio EU en cours.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <span class="px-3 py-1 text-xs font-semibold bg-white/10 rounded-full">GLOBALG.A.P</span>
+        <span class="px-3 py-1 text-xs font-semibold bg-white/10 rounded-full">Fair For Life</span>
+        <span class="px-3 py-1 text-xs font-semibold bg-white/10 rounded-full">Bio EU · en cours</span>
+        <span class="px-3 py-1 text-xs font-semibold bg-white/10 rounded-full">AGOA-ready</span>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-sans text-sm font-semibold uppercase tracking-widest text-[#F39200] mb-4">Nous joindre</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="tel:+221774354274" class="hover:text-[#F39200]">+221 77 435 42 74</a></li>
+        <li><a href="tel:+33666673239" class="hover:text-[#F39200]">+33 6 66 67 32 39</a></li>
+        <li><a href="mailto:contact@lacasafruits.com" class="hover:text-[#F39200]">contact@lacasafruits.com</a></li>
+        <li class="pt-2">
+          <a href="https://wa.me/221774354274" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] text-white font-semibold text-sm">
+            WhatsApp Business
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-sans text-sm font-semibold uppercase tracking-widest text-[#F39200] mb-4">Adresses</h3>
+      <ul class="space-y-3 text-sm text-white/80">
+        <li>
+          <strong class="text-white">Siège</strong><br/>
+          27, Quartier Château d'Eau<br/>
+          Ziguinchor, Sénégal
+        </li>
+        <li>
+          <strong class="text-white">Ports de départ</strong><br/>
+          Dakar (hub) · Ziguinchor
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-narrow py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/50">
+      <div>© {year} La Casà Fruits — Tous droits réservés.</div>
+      <div class="flex gap-6">
+        <a href="/mentions-legales" class="hover:text-white">Mentions légales</a>
+        <a href="/confidentialite" class="hover:text-white">Confidentialité</a>
+      </div>
+    </div>
+  </div>
+</footer>

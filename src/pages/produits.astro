@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+
+const products = [
+  { name: "Mangue Kent", variety: "fraîche", season: "Mai → Septembre", packaging: "Carton 4 kg · palette 260 ctns", emoji: "🥭", featured: true },
+  { name: "Mangue Keitt", variety: "fraîche", season: "Août → Octobre", packaging: "Carton 4 kg · palette 260 ctns", emoji: "🥭" },
+  { name: "Mangue séchée", variety: "sans sulfites", season: "Toute l'année", packaging: "Sachet 100 g · vrac 10 kg", emoji: "🍋", featured: true },
+  { name: "Cajou brut", variety: "amandes W320 / W450", season: "Juin → Novembre", packaging: "Sac 24 kg", emoji: "🥜" },
+  { name: "Gombo", variety: "frais / surgelé", season: "Septembre → Mai", packaging: "Sac 5 kg · palette 500 kg", emoji: "🌶️" },
+  { name: "Bissap", variety: "hibiscus séché", season: "Toute l'année", packaging: "Sac 25 kg", emoji: "🌺" },
+  { name: "Haricot vert", variety: "frais / surgelé", season: "Juillet → Octobre", packaging: "Carton 4 kg", emoji: "🫛" },
+  { name: "Moringa", variety: "poudre / feuilles", season: "Toute l'année", packaging: "Sac 5 kg", emoji: "🌿" },
+  { name: "Piment Habanero", variety: "rouge / orange", season: "Juillet → Novembre", packaging: "Sac 5 kg · palette 500 kg", emoji: "🌶️" },
+];
+---
+<BaseLayout title="Produits — Mangues, cajou, gombo, bissap | La Casà Fruits">
+  <section class="bg-[#FAF7F0] border-b border-black/5">
+    <div class="container-narrow py-16 md:py-20">
+      <p class="eyebrow mb-5">Catalogue 2026</p>
+      <h1 class="text-5xl md:text-6xl text-[#1E5D38] mb-6 max-w-3xl">Des produits bio, pilotés par la saison sénégalaise.</h1>
+      <p class="text-lg text-black/70 max-w-2xl">
+        9 références principales, production Casamance &amp; zone des Niayes.
+        Toutes les fiches techniques (calibrage, humidité, brix, normes) sont disponibles sur simple demande.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-narrow py-16">
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {products.map((p) => <ProductCard {...p} />)}
+    </div>
+
+    <div class="mt-16 rounded-3xl bg-[#1E5D38] text-white p-10 md:p-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div>
+        <h2 class="text-3xl text-white mb-2">Besoin d'un produit absent de cette liste ?</h2>
+        <p class="text-white/80">Nous sourçons d'autres fruits &amp; légumes sénégalais sur commande spéciale.</p>
+      </div>
+      <a href="/cotation" class="btn-primary text-base whitespace-nowrap">
+        Demander une cotation
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

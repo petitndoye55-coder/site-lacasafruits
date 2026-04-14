@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Contact — La Casà Fruits">
+  <section class="bg-[#FAF7F0] border-b border-black/5">
+    <div class="container-narrow py-16 md:py-20 max-w-3xl">
+      <p class="eyebrow mb-5">Parlons de votre projet d'import</p>
+      <h1 class="text-5xl md:text-6xl text-[#1E5D38] mb-6">Contact.</h1>
+      <p class="text-lg text-black/70">
+        Pour une cotation chiffrée, préférez le <a href="/cotation" class="underline font-semibold text-[#1E5D38]">formulaire dédié</a>.
+        Pour toute autre demande, utilisez les canaux ci-dessous.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-narrow py-16 grid md:grid-cols-3 gap-6">
+    <div class="p-8 rounded-3xl bg-white border border-black/10">
+      <div class="text-3xl mb-4">📧</div>
+      <h2 class="font-sans font-bold text-lg text-[#1E5D38] mb-2">Email</h2>
+      <a href="mailto:contact@lacasafruits.com" class="text-black/70 hover:text-[#F39200] block">contact@lacasafruits.com</a>
+      <p class="text-xs text-black/50 mt-3">Réponse sous 24 h ouvrées.</p>
+    </div>
+    <div class="p-8 rounded-3xl bg-[#1E5D38] text-white">
+      <div class="text-3xl mb-4">💬</div>
+      <h2 class="font-sans font-bold text-lg text-white mb-2">WhatsApp Business</h2>
+      <a href="https://wa.me/221774354274" target="_blank" rel="noopener" class="text-white/90 hover:text-[#F39200] block">+221 77 435 42 74</a>
+      <p class="text-xs text-white/60 mt-3">Recommandé pour les demandes urgentes.</p>
+    </div>
+    <div class="p-8 rounded-3xl bg-white border border-black/10">
+      <div class="text-3xl mb-4">📞</div>
+      <h2 class="font-sans font-bold text-lg text-[#1E5D38] mb-2">Téléphone</h2>
+      <a href="tel:+221774354274" class="text-black/70 hover:text-[#F39200] block">+221 77 435 42 74</a>
+      <a href="tel:+33666673239" class="text-black/70 hover:text-[#F39200] block mt-1">+33 6 66 67 32 39</a>
+      <p class="text-xs text-black/50 mt-3">Lun. → Ven. 9h → 18h GMT.</p>
+    </div>
+  </section>
+
+  <section class="container-narrow pb-24">
+    <div class="rounded-3xl bg-white border border-black/10 p-8 md:p-12 grid md:grid-cols-2 gap-10">
+      <div>
+        <h2 class="text-3xl text-[#1E5D38] mb-4">Siège social</h2>
+        <p class="text-black/70 leading-relaxed">
+          27, Quartier Château d'Eau<br/>
+          Ziguinchor, Sénégal<br/>
+          <span class="text-black/50 text-sm">À proximité du port de Ziguinchor</span>
+        </p>
+        <h3 class="text-xl text-[#1E5D38] mt-6 mb-2">Ports de départ</h3>
+        <p class="text-black/70">Dakar (hub principal) · Ziguinchor (Casamance)</p>
+      </div>
+      <div class="rounded-2xl aspect-video bg-[#FAF7F0] flex items-center justify-center text-black/30 text-sm">
+        [ Carte interactive à intégrer ]
+      </div>
+    </div>
+  </section>
+</BaseLayout>

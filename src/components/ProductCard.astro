@@ -1,0 +1,47 @@
+---
+interface Props {
+  name: string;
+  variety?: string;
+  season: string;
+  packaging: string;
+  emoji: string;
+  href?: string;
+  featured?: boolean;
+}
+const { name, variety, season, packaging, emoji, href = "/produits", featured = false } = Astro.props;
+---
+<a href={href} class:list={[
+  "group block rounded-3xl overflow-hidden border transition-all",
+  featured
+    ? "bg-gradient-to-br from-[#1E5D38] to-[#0E2E1A] border-[#1E5D38] text-white hover:shadow-2xl hover:-translate-y-1"
+    : "bg-white border-black/10 hover:shadow-xl hover:-translate-y-1"
+]}>
+  <div class:list={[
+    "aspect-[4/3] flex items-center justify-center text-7xl",
+    featured ? "bg-[#F39200]/20" : "bg-[#FAF7F0]"
+  ]}>
+    <span>{emoji}</span>
+  </div>
+  <div class="p-6">
+    <div class="flex items-baseline justify-between mb-1">
+      <h3 class:list={["font-display text-3xl", featured ? "text-white" : "text-[#1E5D38]"]}>
+        {name}
+      </h3>
+      {variety && <span class:list={["text-xs uppercase tracking-widest font-semibold", featured ? "text-[#F39200]" : "text-black/40"]}>{variety}</span>}
+    </div>
+    <dl class:list={["mt-4 space-y-1.5 text-sm", featured ? "text-white/80" : "text-black/70"]}>
+      <div class="flex gap-2">
+        <dt class="w-24 font-semibold">Saison</dt>
+        <dd>{season}</dd>
+      </div>
+      <div class="flex gap-2">
+        <dt class="w-24 font-semibold">Emballage</dt>
+        <dd>{packaging}</dd>
+      </div>
+    </dl>
+    <div class:list={["mt-5 inline-flex items-center gap-2 text-sm font-semibold", featured ? "text-[#F39200]" : "text-[#1E5D38]"]}>
+      Voir la fiche
+      <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,42 @@
+---
+const links = [
+  { label: "Accueil", href: "/" },
+  { label: "Produits", href: "/produits" },
+  { label: "Certifications", href: "/certifications" },
+  { label: "À propos", href: "/a-propos" },
+  { label: "Contact", href: "/contact" },
+];
+const current = Astro.url.pathname;
+---
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-black/5">
+  <div class="container-narrow flex items-center justify-between h-20">
+    <a href="/" class="flex items-center gap-3">
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F39200] text-white font-bold text-xl" aria-hidden="true">C</span>
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-2xl text-[#1E5D38] font-bold">La Casà Fruits</span>
+        <span class="text-[10px] tracking-[0.25em] uppercase text-[#F39200] font-semibold">Le goût du sud</span>
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8">
+      {links.map(({ label, href }) => (
+        <a
+          href={href}
+          class:list={[
+            "text-sm font-medium transition-colors",
+            current === href ? "text-[#1E5D38]" : "text-[#1A1A1A]/70 hover:text-[#1E5D38]",
+          ]}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="/cotation" class="btn-primary text-sm px-5 py-2.5">
+        Demander une cotation
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</header>

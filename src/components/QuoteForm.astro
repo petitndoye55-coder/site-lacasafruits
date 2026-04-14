@@ -1,0 +1,106 @@
+---
+const products = [
+  "Mangue fraîche Kent",
+  "Mangue fraîche Keitt",
+  "Mangue séchée (sans sulfites)",
+  "Amandes de cajou",
+  "Gombo frais",
+  "Bissap (hibiscus) séché",
+  "Autre / mix",
+];
+const incoterms = ["FOB Dakar", "FOB Ziguinchor", "CFR port destination", "CIF port destination", "À discuter"];
+---
+<form id="quote-form" class="space-y-6 bg-white p-8 md:p-10 rounded-3xl border border-black/10 shadow-xl">
+  <div class="grid md:grid-cols-2 gap-6">
+    <label class="block">
+      <span class="text-sm font-semibold text-[#1A1A1A] mb-2 block">Entreprise <span class="text-[#F39200]">*</span></span>
+      <input type="text" name="company" required class="w-full px-4 py-3 rounded-xl border border-black/15 focus:border-[#1E5D38] focus:ring-2 focus:ring-[#1E5D38]/20 outline-none transition-colors" placeholder="Ex. Fresh Produce Europe BV" />
+    </label>
+    <label class="block">
+      <span class="text-sm font-semibold text-[#1A1A1A] mb-2 block">Pays <span class="text-[#F39200]">*</span></span>
+      <input type="text" name="country" required class="w-full px-4 py-3 rounded-xl border border-black/15 focus:border-[#1E5D38] focus:ring-2 focus:ring-[#1E5D38]/20 outline-none transition-colors" placeholder="France, EAU, Pays-Bas…" />
+    </label>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <label class="block">
+      <span class="text-sm font-semibold text-[#1A1A1A] mb-2 block">Email professionnel <span class="text-[#F39200]">*</span></span>
+      <input type="email" name="email" required class="w-full px-4 py-3 rounded-xl border border-black/15 focus:border-[#1E5D38] focus:ring-2 focus:ring-[#1E5D38]/20 outline-none transition-colors" placeholder="vous@entreprise.com" />
+    </label>
+    <label class="block">
+      <span class="text-sm font-semibold text-[#1A1A1A] mb-2 block">Téléphone / WhatsApp</span>
+      <input type="tel" name="phone" class="w-full px-4 py-3 rounded-xl border border-black/15 focus:border-[#1E5D38] focus:ring-2 focus:ring-[#1E5D38]/20 outline-none transition-colors" placeholder="+33 …" />
+    </label>
+  </div>
+
+  <label class="block">
+    <span class="text-sm font-semibold text-[#1A1A1A] mb-2 block">Produit(s) d'intérêt <span class="text-[#F39200]">*</span></span>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+      {products.map((p) => (
+        <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-black/10 hover:bg-[#FAF7F0] cursor-pointer text-sm">
+          <input type="checkbox" name="products" value={p} class="accent-[#1E5D38]" />
+          {p}
+        </label>
+      ))}
+    </div>
+  </label>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <label class="block">
+      <span class="text-sm font-semibold text-[#1A1A1A] mb-2 block">Volume estimé <span class="text-[#F39200]">*</span></span>
+      <input type="text" name="volume" required class="w-full px-4 py-3 rounded-xl border border-black/15 focus:border-[#1E5D38] focus:ring-2 focus:ring-[#1E5D38]/20 outline-none" placeholder="1 conteneur 20', 10 t…" />
+    </label>
+    <label class="block">
+      <span class="text-sm font-semibold text-[#1A1A1A] mb-2 block">Port de destination</span>
+      <input type="text" name="destination" class="w-full px-4 py-3 rounded-xl border border-black/15 focus:border-[#1E5D38] focus:ring-2 focus:ring-[#1E5D38]/20 outline-none" placeholder="Rotterdam, Jebel Ali, Le Havre…" />
+    </label>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <label class="block">
+      <span class="text-sm font-semibold text-[#1A1A1A] mb-2 block">Timing souhaité</span>
+      <input type="text" name="timing" class="w-full px-4 py-3 rounded-xl border border-black/15 focus:border-[#1E5D38] focus:ring-2 focus:ring-[#1E5D38]/20 outline-none" placeholder="Juin 2026, saison prochaine…" />
+    </label>
+    <label class="block">
+      <span class="text-sm font-semibold text-[#1A1A1A] mb-2 block">Incoterm préféré</span>
+      <select name="incoterm" class="w-full px-4 py-3 rounded-xl border border-black/15 focus:border-[#1E5D38] focus:ring-2 focus:ring-[#1E5D38]/20 outline-none bg-white">
+        <option value="">— Sélectionner —</option>
+        {incoterms.map((i) => <option value={i}>{i}</option>)}
+      </select>
+    </label>
+  </div>
+
+  <label class="block">
+    <span class="text-sm font-semibold text-[#1A1A1A] mb-2 block">Message</span>
+    <textarea name="message" rows="4" class="w-full px-4 py-3 rounded-xl border border-black/15 focus:border-[#1E5D38] focus:ring-2 focus:ring-[#1E5D38]/20 outline-none resize-y" placeholder="Précisez vos exigences : certifications requises, marquage, fréquence de livraison…"></textarea>
+  </label>
+
+  <label class="flex items-start gap-3 text-sm text-black/60">
+    <input type="checkbox" required class="mt-1 accent-[#1E5D38]" />
+    <span>J'accepte d'être recontacté par La Casà Fruits concernant cette demande de cotation.</span>
+  </label>
+
+  <div class="flex flex-col md:flex-row items-start md:items-center gap-4 pt-2">
+    <button type="submit" class="btn-primary text-base px-8 py-4 w-full md:w-auto">
+      Envoyer ma demande
+      <span aria-hidden="true">→</span>
+    </button>
+    <p class="text-xs text-black/50">Réponse sous <strong>24 h ouvrées</strong>. Aucune transmission à des tiers.</p>
+  </div>
+
+  <div id="quote-success" class="hidden rounded-2xl bg-[#1E5D38]/10 border border-[#1E5D38]/30 p-6 text-[#1E5D38]">
+    <p class="font-semibold mb-1">Merci pour votre demande.</p>
+    <p class="text-sm">Nous revenons vers vous sous 24 h ouvrées avec une cotation détaillée.</p>
+  </div>
+</form>
+
+<script is:inline>
+  document.getElementById('quote-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const success = document.getElementById('quote-success');
+    form.querySelectorAll('input, select, textarea, button').forEach((el) => el.setAttribute('disabled', 'true'));
+    success?.classList.remove('hidden');
+    success?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>

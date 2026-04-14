@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CertBadge from '../components/CertBadge.astro';
+import ProductCard from '../components/ProductCard.astro';
+
+const products = [
+  { name: "Mangue Kent", variety: "fraîche", season: "Mai → Septembre", packaging: "Carton 4 kg · palette 260 ctns", emoji: "🥭", featured: true, href: "/produits" },
+  { name: "Mangue séchée", variety: "sans sulfites", season: "Toute l'année", packaging: "Sachet 100 g · vrac 10 kg", emoji: "🍋", href: "/produits" },
+  { name: "Amandes de cajou", variety: "brutes / grillées", season: "Juin → Novembre", packaging: "Sac 24 kg", emoji: "🥜", href: "/produits" },
+  { name: "Gombo", variety: "frais / surgelé", season: "Septembre → Mai", packaging: "Sac 5 kg · palette 500 kg", emoji: "🌶️", href: "/produits" },
+  { name: "Bissap", variety: "hibiscus séché", season: "Toute l'année", packaging: "Sac 25 kg", emoji: "🌺", href: "/produits" },
+  { name: "Haricot vert", variety: "frais / surgelé", season: "Juillet → Octobre", packaging: "Carton 4 kg", emoji: "🫛", href: "/produits" },
+];
+---
+<BaseLayout>
+  <Hero />
+
+  <!-- BANDEAU CHIFFRES CLÉS -->
+  <section class="bg-[#FAF7F0] border-y border-black/5">
+    <div class="container-narrow py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div>
+        <div class="font-display text-4xl md:text-5xl text-[#1E5D38] font-bold">100 k+</div>
+        <div class="text-xs uppercase tracking-widest text-black/50 mt-1">Familles filière Casamance</div>
+      </div>
+      <div>
+        <div class="font-display text-4xl md:text-5xl text-[#1E5D38] font-bold">2</div>
+        <div class="text-xs uppercase tracking-widest text-black/50 mt-1">Ports de départ · Dakar + Ziguinchor</div>
+      </div>
+      <div>
+        <div class="font-display text-4xl md:text-5xl text-[#1E5D38] font-bold">24 h</div>
+        <div class="text-xs uppercase tracking-widest text-black/50 mt-1">Réponse cotation garantie</div>
+      </div>
+      <div>
+        <div class="font-display text-4xl md:text-5xl text-[#1E5D38] font-bold">1 × 20'</div>
+        <div class="text-xs uppercase tracking-widest text-black/50 mt-1">Commande minimale (MOQ)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPOSITION DE VALEUR -->
+  <section class="container-narrow py-24">
+    <div class="max-w-3xl mb-16">
+      <p class="eyebrow mb-4">Pourquoi La Casà Fruits</p>
+      <h2 class="text-4xl md:text-5xl text-[#1E5D38] mb-6">Trois piliers pour des importateurs exigeants.</h2>
+      <p class="text-lg text-black/70 leading-relaxed">
+        Là où nos concurrents laissent les acheteurs dans le flou, nous avons conçu une offre claire, rapide et certifiée.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-8 rounded-3xl bg-white border border-black/10 hover:shadow-xl transition-shadow">
+        <div class="w-14 h-14 rounded-2xl bg-[#F39200]/15 flex items-center justify-center text-3xl mb-5">🛡️</div>
+        <h3 class="font-display text-3xl text-[#1E5D38] mb-3">Certifiés &amp; traçables</h3>
+        <p class="text-black/70 leading-relaxed">
+          GLOBALG.A.P obtenu, Fair For Life, Bio EU en cours. Traçabilité champ → conteneur documentée, conformité GMS européenne.
+        </p>
+      </div>
+      <div class="p-8 rounded-3xl bg-white border border-black/10 hover:shadow-xl transition-shadow">
+        <div class="w-14 h-14 rounded-2xl bg-[#F39200]/15 flex items-center justify-center text-3xl mb-5">⚡</div>
+        <h3 class="font-display text-3xl text-[#1E5D38] mb-3">Cotation en 24 h</h3>
+        <p class="text-black/70 leading-relaxed">
+          Formulaire intelligent, réponse chiffrée FOB / CFR / CIF en moins d'un jour ouvré. WhatsApp Business direct avec l'équipe export.
+        </p>
+      </div>
+      <div class="p-8 rounded-3xl bg-white border border-black/10 hover:shadow-xl transition-shadow">
+        <div class="w-14 h-14 rounded-2xl bg-[#F39200]/15 flex items-center justify-center text-3xl mb-5">🌍</div>
+        <h3 class="font-display text-3xl text-[#1E5D38] mb-3">Logistique maîtrisée</h3>
+        <p class="text-black/70 leading-relaxed">
+          Deux ports (Dakar &amp; Ziguinchor), reefer 20'/40' ou fret aérien. Livraisons UE, Moyen-Orient, Amérique du Nord &amp; diaspora.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="bg-[#FAF7F0]">
+    <div class="container-narrow py-24">
+      <div class="max-w-3xl mb-12">
+        <p class="eyebrow mb-4">Labels &amp; standards</p>
+        <h2 class="text-4xl md:text-5xl text-[#1E5D38] mb-4">Des certifications qui ouvrent les portes.</h2>
+        <p class="text-lg text-black/70">
+          Notre filière répond aux exigences des centrales d'achat européennes et des importateurs bio internationaux.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-4 gap-6">
+        <CertBadge title="GLOBALG.A.P" subtitle="Référentiel bonnes pratiques agricoles, passeport GMS européenne." status="obtained" />
+        <CertBadge title="Fair For Life" subtitle="Commerce équitable, RSE & conditions de travail auditées." status="obtained" />
+        <CertBadge title="Bio EU (Ecocert)" subtitle="Agriculture biologique conforme UE 2018/848, labellisation finale en cours." status="in-progress" />
+        <CertBadge title="AGOA-ready" subtitle="Éligibilité import franchise de droits vers les États-Unis." status="ready" />
+      </div>
+      <div class="mt-10">
+        <a href="/certifications" class="btn-outline text-sm">
+          Voir le détail des certifications
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUITS -->
+  <section class="container-narrow py-24">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+      <div class="max-w-2xl">
+        <p class="eyebrow mb-4">Nos gammes</p>
+        <h2 class="text-4xl md:text-5xl text-[#1E5D38] mb-4">Un catalogue bio, piloté par la saison.</h2>
+        <p class="text-lg text-black/70">
+          Mangues Kent &amp; Keitt au cœur de l'offre, complétées par cajou, gombo, bissap et légumes frais.
+        </p>
+      </div>
+      <a href="/produits" class="btn-outline text-sm whitespace-nowrap">
+        Voir tous les produits
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {products.map((p) => <ProductCard {...p} />)}
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="bg-[#1E5D38] text-white">
+    <div class="container-narrow py-24">
+      <div class="max-w-3xl mb-16">
+        <p class="eyebrow mb-4" style="color:#F39200">Comment on travaille</p>
+        <h2 class="text-4xl md:text-5xl text-white mb-4">De votre demande au conteneur en 4 étapes.</h2>
+      </div>
+      <ol class="grid md:grid-cols-4 gap-8">
+        {[
+          { n: "01", t: "Vous envoyez votre demande", d: "Formulaire en ligne ou WhatsApp Business. 10 champs, 2 minutes." },
+          { n: "02", t: "Cotation chiffrée en 24 h", d: "Prix FOB/CFR/CIF, délais, disponibilité, Incoterms au choix." },
+          { n: "03", t: "Commande & contrôle qualité", d: "Production planifiée, audit qualité au champ et au conditionnement." },
+          { n: "04", t: "Expédition Dakar / Ziguinchor", d: "Reefer, aérien ou mix. Documentation douane + phytosanitaire fournie." },
+        ].map(({ n, t, d }) => (
+          <li class="relative">
+            <div class="font-display text-5xl text-[#F39200] mb-3">{n}</div>
+            <h3 class="font-sans text-lg font-bold text-white mb-2">{t}</h3>
+            <p class="text-white/70 text-sm leading-relaxed">{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- CTA FINALE -->
+  <section class="container-narrow py-24">
+    <div class="rounded-3xl bg-gradient-to-br from-[#F39200] to-[#D87E00] text-white p-12 md:p-16 text-center relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" aria-hidden="true" style="background-image: radial-gradient(circle at 30% 20%, white 0, transparent 40%);"></div>
+      <div class="relative max-w-2xl mx-auto">
+        <p class="eyebrow mb-4 text-white/90" style="color:white;letter-spacing:0.2em">Prêt à importer ?</p>
+        <h2 class="text-4xl md:text-6xl mb-6 text-white">La saison mangue commence en mai.</h2>
+        <p class="text-lg text-white/90 mb-10">
+          Réservez vos conteneurs dès maintenant. Notre équipe export vous répond sous 24 heures ouvrées.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <a href="/cotation" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#1E5D38] font-bold rounded-full hover:bg-[#FAF7F0] transition-colors">
+            Demander une cotation
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="https://wa.me/221774354274" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-8 py-4 border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-[#1E5D38] transition-colors">
+            Nous écrire sur WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

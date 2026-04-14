@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  status?: "obtained" | "in-progress" | "ready";
+}
+const { title, subtitle, status = "obtained" } = Astro.props;
+const statusLabel = {
+  obtained: "Obtenue",
+  "in-progress": "En cours",
+  ready: "Éligible",
+}[status];
+const statusClass = {
+  obtained: "bg-[#1E5D38] text-white",
+  "in-progress": "bg-[#F39200] text-white",
+  ready: "bg-white text-[#1E5D38] border border-[#1E5D38]",
+}[status];
+---
+<div class="relative p-6 rounded-2xl border border-black/10 bg-white hover:shadow-lg transition-shadow">
+  <span class={`absolute -top-3 right-4 px-3 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full ${statusClass}`}>
+    {statusLabel}
+  </span>
+  <div class="w-14 h-14 rounded-xl bg-[#1E5D38]/10 flex items-center justify-center mb-4">
+    <svg class="w-7 h-7 text-[#1E5D38]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+    </svg>
+  </div>
+  <h3 class="font-sans text-lg font-bold text-[#1A1A1A] mb-1">{title}</h3>
+  {subtitle && <p class="text-sm text-black/60 leading-relaxed">{subtitle}</p>}
+</div>

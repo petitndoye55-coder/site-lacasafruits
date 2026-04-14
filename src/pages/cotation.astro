@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+---
+<BaseLayout title="Demander une cotation — La Casà Fruits">
+  <section class="bg-gradient-to-br from-[#1E5D38] via-[#134025] to-[#0E2E1A] text-white">
+    <div class="container-narrow py-20 md:py-28 grid md:grid-cols-5 gap-12 items-center">
+      <div class="md:col-span-3">
+        <p class="eyebrow mb-5">Cotation export · Sénégal → Monde</p>
+        <h1 class="text-5xl md:text-6xl text-white mb-6">Chiffrons votre importation.</h1>
+        <p class="text-lg text-white/80 mb-8 max-w-xl">
+          Renseignez votre besoin en 2 minutes. Notre équipe export vous répond sous 24 h ouvrées avec
+          une cotation chiffrée FOB / CFR / CIF, un calendrier de disponibilité et les documents associés.
+        </p>
+        <ul class="space-y-2 text-white/80 text-sm">
+          <li class="flex gap-2"><span class="text-[#F39200]">✓</span> Prix ferme valable 7 jours</li>
+          <li class="flex gap-2"><span class="text-[#F39200]">✓</span> Certificats GLOBALG.A.P / Fair For Life joints à la cotation</li>
+          <li class="flex gap-2"><span class="text-[#F39200]">✓</span> Documentation douane + phyto fournie</li>
+        </ul>
+      </div>
+      <div class="md:col-span-2 hidden md:block">
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-8 backdrop-blur">
+          <p class="text-xs uppercase tracking-widest text-[#F39200] font-semibold mb-3">Besoin urgent ?</p>
+          <p class="text-white/90 text-sm mb-4">Contactez directement notre équipe export sur WhatsApp Business.</p>
+          <a href="https://wa.me/221774354274" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#25D366] text-white font-semibold text-sm">
+            WhatsApp +221 77 435 42 74
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-narrow py-20 -mt-20 md:-mt-24 relative z-10">
+    <QuoteForm />
+  </section>
+
+  <section class="container-narrow pb-20">
+    <div class="rounded-3xl bg-[#FAF7F0] border border-black/5 p-8 md:p-12">
+      <h2 class="text-3xl text-[#1E5D38] mb-6">Questions fréquentes</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <details class="rounded-xl bg-white p-5 border border-black/5">
+          <summary class="font-semibold cursor-pointer">Quel est le MOQ (commande minimale) ?</summary>
+          <p class="mt-3 text-black/70 text-sm">1 conteneur 20' reefer pour la mangue fraîche. Nous acceptons des commandes plus petites en fret aérien (500 kg mini) selon destination.</p>
+        </details>
+        <details class="rounded-xl bg-white p-5 border border-black/5">
+          <summary class="font-semibold cursor-pointer">Quels Incoterms acceptez-vous ?</summary>
+          <p class="mt-3 text-black/70 text-sm">FOB Dakar, FOB Ziguinchor, CFR et CIF sur tous ports UE, Moyen-Orient et Amérique du Nord. EXW possible pour les gros volumes.</p>
+        </details>
+        <details class="rounded-xl bg-white p-5 border border-black/5">
+          <summary class="font-semibold cursor-pointer">Quels modes de paiement ?</summary>
+          <p class="mt-3 text-black/70 text-sm">Virement SWIFT avec acompte 30 % à la commande, solde contre BL. Lettre de crédit irrévocable acceptée pour volumes &gt; 40 000 €.</p>
+        </details>
+        <details class="rounded-xl bg-white p-5 border border-black/5">
+          <summary class="font-semibold cursor-pointer">Délai entre cotation et expédition ?</summary>
+          <p class="mt-3 text-black/70 text-sm">Entre 10 et 21 jours selon le produit, la saison, le conditionnement demandé et le port de destination.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
